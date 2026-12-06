@@ -1424,3 +1424,38 @@ p {
     font-size: 20px;
     text-decoration: none;
 }
+
+
+/* ---------- Unified typography sizes ---------- */
+
+body {
+  font-size: 15px;
+}
+
+.hero__title {
+  font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+}
+
+.section__title {
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+}
+
+.contact__title {
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  body {
+    font-size: 14px;
+  }
+
+  .hero__title {
+    font-size: clamp(1.85rem, 7vw, 2.5rem);
+  }
+
+  .section__title,
+  .contact__title {
+    font-size: 1.75rem;
+  }
+}
