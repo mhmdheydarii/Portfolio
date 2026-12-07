@@ -156,3 +156,4 @@
   /* Recalculate trigger positions once everything (fonts, images) has loaded */
   window.addEventListener('load', () => ScrollTrigger.refresh());
 })();
+
