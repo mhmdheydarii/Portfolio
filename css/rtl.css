@@ -70,8 +70,7 @@ html[dir="rtl"] .terminal * {
 }
 
 html[dir="rtl"] .terminal__bar em {
-  right: auto;
-  left: 18px;
+  left: auto;
 }
 
 /* Email and handles are LTR content */
