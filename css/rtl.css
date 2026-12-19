@@ -1,6 +1,6 @@
 /* =========================================================
    rtl.css — Persian (RTL) overrides
-   Loaded only by index.fa.html, after the base stylesheets.
+   Loaded only by index-fa.html, after the base stylesheets.
    Keeps the same visual system, but switches to Vazirmatn for
    Persian text and mirrors directional details.
    ========================================================= */
@@ -37,7 +37,6 @@ html[dir="rtl"] .timeline__tag,
 html[dir="rtl"] .status,
 html[dir="rtl"] .scroll-cue,
 html[dir="rtl"] .hero__name span,
-html[dir="rtl"] .focus__num,
 html[dir="rtl"] .principle__num,
 html[dir="rtl"] .project-card__num,
 html[dir="rtl"] .footer__meta,
@@ -48,23 +47,18 @@ html[dir="rtl"] .chip {
   font-family: var(--font-body);
 }
 
-/* Latin tech names inside Persian labels stay readable */
-html[dir="rtl"] .chip {
-  font-family: var(--font-body);
-}
-
 html[dir="rtl"] .section__title,
 html[dir="rtl"] .hero__title,
 html[dir="rtl"] .contact__title {
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 html[dir="rtl"] .hero__title {
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 html[dir="rtl"] .hero__title .line {
-  padding-bottom: 0.18em;
+  padding-bottom: 0.2em;
 }
 
 /* Keep the terminal (code) LTR */
@@ -108,7 +102,7 @@ html[dir="rtl"] .skip-link:focus {
 }
 
 html[dir="rtl"] .hero__ambient {
-  inset: -10% auto auto -10%;
+  inset: -20% auto auto -15%;
 }
 
 html[dir="rtl"] .hero__content {
@@ -134,10 +128,20 @@ html[dir="rtl"] .contact__email:hover svg {
   transform: scaleX(-1) translate(4px, -4px);
 }
 
+/* Project number badge sits on the right in RTL */
+html[dir="rtl"] .project-card__num {
+  left: auto;
+  right: 10px;
+}
+
+html[dir="rtl"] .project-card__link {
+  align-self: flex-start;
+}
+
 /* Timeline rail sits on the right */
 html[dir="rtl"] .timeline {
   padding-left: 0;
-  padding-right: 44px;
+  padding-right: 42px;
 }
 
 html[dir="rtl"] .timeline__track {
@@ -147,18 +151,21 @@ html[dir="rtl"] .timeline__track {
 
 html[dir="rtl"] .timeline__item::before {
   left: auto;
-  right: -44px;
+  right: -42px;
 }
 
-/* Focus grid borders mirror */
-html[dir="rtl"] .focus__grid {
-  border-left: 0;
-  border-right: 1px solid var(--border);
+html[dir="rtl"] .timeline__item:hover .timeline__card {
+  translate: -4px 0;
 }
 
-html[dir="rtl"] .focus__item {
-  border-right: 0;
-  border-left: 1px solid var(--border);
+/* Principle accent bar + hover shift mirror */
+html[dir="rtl"] .principle::before {
+  inset: 0 0 0 auto;
+}
+
+html[dir="rtl"] .mobile-menu__links a:hover {
+  padding-inline-start: 0;
+  padding-inline-end: 8px;
 }
 
 /* Sticky heads sit on the right */
@@ -167,21 +174,31 @@ html[dir="rtl"] .journey__head {
   text-align: right;
 }
 
-/* ---------- Mobile (phone) ---------- */
+/* Close button sits top-left in RTL */
+html[dir="rtl"] .close-image {
+  right: auto;
+  left: 20px;
+}
+
+/* ---------- Phone ---------- */
 @media (max-width: 640px) {
   html[dir="rtl"] .timeline {
-    padding-right: 34px;
+    padding-right: 30px;
   }
 
   html[dir="rtl"] .timeline__track {
-    right: 4px;
+    right: 3px;
   }
 
   html[dir="rtl"] .timeline__item::before {
-    right: -34px;
+    right: -30px;
   }
 
   html[dir="rtl"] .hero__title {
-    line-height: 1.35;
+    line-height: 1.45;
+  }
+
+  html[dir="rtl"] .close-image {
+    left: 12px;
   }
 }

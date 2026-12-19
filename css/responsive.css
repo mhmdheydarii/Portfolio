@@ -2,17 +2,16 @@
    Responsive layouts
    Breakpoints: 1200 (large laptop), 1024 (laptop/tablet landscape),
    900 (tablet), 640 (phone), 380 (small phone).
-   Mobile gets its own layout decisions, not just stacked desktop.
    ========================================================= */
 
 /* ---------- Large desktop refinements ---------- */
 @media (min-width: 1600px) {
   :root {
-    --container: min(1360px, calc(100% - 2 * var(--gutter)));
+    --container: min(1320px, calc(100% - 2 * var(--gutter)));
   }
 }
 
-/* ---------- Laptop: tighten the project split ---------- */
+/* ---------- Laptop: tighten the project grid ---------- */
 @media (max-width: 1200px) {
   .projects__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -21,6 +20,10 @@
 
 /* ---------- Tablet / small laptop ---------- */
 @media (max-width: 1024px) {
+  :root {
+    --nav-h: 82px;
+  }
+
   .nav__pill {
     display: none;
   }
@@ -29,18 +32,19 @@
     display: block;
   }
 
+  .hero {
+    align-items: flex-start;
+    padding-top: calc(var(--nav-h) + 44px);
+    padding-bottom: 96px;
+  }
+
   .hero__grid {
     grid-template-columns: 1fr;
-    gap: 56px;
+    gap: 48px;
   }
 
   .hero__visual {
     max-width: 640px;
-  }
-
-  .hero {
-    align-items: flex-start;
-    padding-bottom: 120px;
   }
 
   .scroll-cue {
@@ -57,12 +61,12 @@
     position: static;
   }
 
-  .focus__grid {
+  .stack__groups {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .stack__groups {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .stack__group:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .footer__inner {
@@ -76,44 +80,81 @@
   .footer__meta {
     align-items: flex-start;
     grid-column: 1 / -1;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    width: 100%;
+  }
+}
+
+/* ---------- Tablet portrait ---------- */
+@media (max-width: 900px) {
+  .projects__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .project-card__media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .project-card__desc {
+    -webkit-line-clamp: 5;
   }
 }
 
 /* ---------- Phone ---------- */
 @media (max-width: 640px) {
   :root {
-    --nav-h: 64px;
+    --nav-h: 72px;
+    --gutter: 18px;
+    --radius: 20px;
   }
 
   body {
-    font-size: 0.975rem;
+    font-size: 14.5px;
   }
 
-  .nav__name {
-    font-size: 0.95rem;
+  .nav {
+    padding-top: 10px;
+  }
+
+  .nav__inner {
+    height: 56px;
+    padding: 0 8px 0 8px;
+  }
+
+  .nav__mark {
+    width: 36px;
+    height: 36px;
   }
 
   .hero {
     min-height: auto;
-    padding-top: calc(var(--nav-h) + 40px);
-    padding-bottom: 72px;
+    padding-top: calc(var(--nav-h) + 32px);
+    padding-bottom: 64px;
   }
 
   .hero__grid {
-    gap: 44px;
-  }
-
-  .hero__title {
-    font-size: clamp(2.5rem, 12.4vw, 3.4rem);
+    gap: 40px;
   }
 
   .hero__name {
-    margin-top: 26px;
+    margin-top: 22px;
+  }
+
+  .hero__title {
+    font-size: clamp(2rem, 10.5vw, 2.8rem);
+    line-height: 1.06;
+  }
+
+  .hero__intro {
+    margin-top: 18px;
   }
 
   .hero__actions {
     flex-direction: column;
     align-items: stretch;
+    margin-top: 28px;
   }
 
   .hero__actions .btn {
@@ -121,13 +162,21 @@
   }
 
   .socials {
-    gap: 18px;
-    margin-top: 28px;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .terminal {
+    border-radius: 18px;
+  }
+
+  .terminal__bar {
+    padding: 12px 14px;
   }
 
   .terminal__body {
     min-height: 0;
-    padding: 18px 16px 22px;
+    padding: 16px 16px 20px;
     line-height: 1.8;
   }
 
@@ -136,91 +185,120 @@
   }
 
   .section {
-    padding: 72px 0;
+    padding: 64px 0;
   }
 
   .section__header {
-    margin-bottom: 44px;
+    margin-bottom: 36px;
   }
 
   .section__title {
-    font-size: clamp(2rem, 9vw, 2.6rem);
+    font-size: clamp(1.65rem, 7.4vw, 2.1rem);
   }
 
   .about__statement {
-    font-size: 1.4rem;
+    font-size: 1.25rem;
   }
 
   .principle {
-    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-columns: 1fr;
     gap: 12px;
-    padding: 26px 0;
+    padding: 20px;
+  }
+
+  .principle__num {
+    width: 36px;
+    height: 36px;
   }
 
   .principle h3 {
-    font-size: 1.15rem;
+    font-size: 1.08rem;
+  }
+
+  .about__interests {
+    padding: 18px;
   }
 
   .stack__groups {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 12px;
+  }
+
+  .stack__group {
+    padding: 20px;
   }
 
   .projects__grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 14px;
+  }
+
+  .project-card {
+    padding: 10px;
+    border-radius: 20px;
+  }
+
+  .project-card__body {
+    padding: 14px 8px 8px;
   }
 
   .project-card__name {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
   }
 
-  .focus__grid {
-    grid-template-columns: 1fr;
+  .project-card__link {
+    width: 100%;
+    justify-content: center;
   }
 
-  .focus__item {
-    padding: 28px 20px 30px;
-  }
-
-  .focus__item h3 {
-    margin-top: 18px;
-  }
-
-  /* Timeline keeps its rail, with tighter gutters */
   .timeline {
-    padding-left: 34px;
+    padding-left: 30px;
   }
 
   .timeline__track {
-    left: 4px;
+    left: 3px;
   }
 
   .timeline__item::before {
-    left: -34px;
+    left: -30px;
+    top: 22px;
+    width: 12px;
+    height: 12px;
   }
 
-  .timeline__item {
-    padding-bottom: 36px;
+  .timeline__card {
+    padding: 16px 16px;
+  }
+
+  .timeline__card h3 {
+    font-size: 1.08rem;
   }
 
   .contact {
-    padding-bottom: 84px;
+    padding-bottom: 64px;
+  }
+
+  .contact__panel {
+    padding: 28px 20px;
+    border-radius: 22px;
   }
 
   .contact__title {
-    font-size: clamp(2rem, 9.5vw, 2.8rem);
+    font-size: clamp(1.65rem, 7.4vw, 2.1rem);
   }
 
   .contact__email {
     display: flex;
     width: 100%;
     justify-content: space-between;
+    gap: 10px;
+    font-size: clamp(0.98rem, 4.6vw, 1.2rem);
     word-break: break-all;
   }
 
   .contact__actions {
     flex-direction: column;
+    align-items: stretch;
+    margin-top: 28px;
   }
 
   .contact__actions .btn {
@@ -229,44 +307,40 @@
 
   .footer__inner {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 22px;
   }
 
   .footer__meta {
-    align-items: flex-start;
+    grid-column: auto;
+    padding-top: 18px;
   }
 
-  /* Touch devices don't need the cursor-follow layer */
-  .project::before {
-    display: none;
+  .close-image {
+    top: 12px;
+    right: 12px;
   }
 }
 
 /* ---------- Small phone ---------- */
 @media (max-width: 380px) {
   :root {
-    --gutter: 16px;
+    --gutter: 14px;
   }
 
   .hero__title {
-    font-size: 2.3rem;
-  }
-
-  .nav__mark {
-    width: 30px;
-    height: 30px;
+    font-size: 1.9rem;
   }
 
   .mobile-menu__links a {
-    font-size: 1.8rem;
+    font-size: 1.7rem;
   }
 
   .chip {
-    font-size: 0.92rem;
+    font-size: 0.8rem;
   }
 
   .socials a {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
   }
 }
 
@@ -274,12 +348,13 @@
 @media (hover: none) and (pointer: coarse) {
   .btn,
   .tags li,
-  .chip,
-  .nav__links a {
+  .socials a,
+  .nav__links a,
+  .project-card__link {
     min-height: 44px;
   }
 
-  .socials a {
-    min-height: 44px;
+  .chip {
+    min-height: 40px;
   }
 }

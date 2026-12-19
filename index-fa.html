@@ -10,11 +10,11 @@
   <meta name="description"
     content="محمد حسین حیدری، توسعه‌دهنده بک‌اند پایتون از بجنورد؛ علاقه‌مند به ساخت API با Django و DRF، کار با PostgreSQL و Redis و توسعه پروژه‌های بک‌اند.">
   <meta name="author" content="محمد حسین حیدری">
-  <meta name="theme-color" content="#080A0D">
+  <meta name="theme-color" content="#07090C">
   <!-- Replace with your real domain -->
   <link rel="canonical" href="https://mhmdhosin.ir/index-fa.html">
   <link rel="alternate" hreflang="en" href="https://mhmdhosin.ir/">
-  <link rel="alternate" hreflang="fa" href="https://mhmdhosin.ir/index.fa.html">
+  <link rel="alternate" hreflang="fa" href="https://mhmdhosin.ir/index-fa.html">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
   <meta property="og:title" content="محمد حسین حیدری | برنامه‌نویس بک‌اند پایتون و Django">
   <meta property="og:description"
     content="معرفی محمد حسین حیدری، توسعه‌دهنده بک‌اند پایتون از بجنورد؛ با تمرکز بر Django، ساخت API و پایگاه داده.">
-  <meta property="og:url" content="https://mhmdhosin.ir/index.fa.html">
+  <meta property="og:url" content="https://mhmdhosin.ir/index-fa.html">
   <meta property="og:locale" content="fa_IR">
 
   <!-- Icons -->
@@ -43,14 +43,11 @@
   <link rel="stylesheet" href="css/rtl.css">
 </head>
 
-<div class="image-modal" id="imageModal" onclick="closeImage()">
-  <span class="close-image">&times;</span>
-  <img id="modalImage" src="" alt="Project preview">
-</div>
-
 <body id="top">
 
   <a class="skip-link" href="#main">رفتن به محتوا</a>
+
+  <div class="page-progress" aria-hidden="true"><span data-progress></span></div>
 
   <!-- Intro loader -->
   <div class="loader" aria-hidden="true">
@@ -65,7 +62,14 @@
     <div class="nav__inner">
 
       <div class="nav__brand">
-        <a href="#top" aria-label="Mohammad Hosein Heydari, back to top"></a>
+        <a class="nav__mark" href="#top" aria-label="Mohammad Hosein Heydari, back to top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="m8 7-5 5 5 5" />
+            <path d="m16 7 5 5-5 5" />
+            <path d="M13.5 5 10.5 19" />
+          </svg>
+        </a>
 
         <a href="index.html" lang="en" class="nav__lang" aria-label="Switch to English">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
@@ -75,7 +79,6 @@
           </svg>
           <span>EN</span>
         </a>
-        
       </div>
 
 
@@ -119,6 +122,7 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="hero__ambient" aria-hidden="true"></div>
+      <div class="hero__grid-bg" aria-hidden="true"></div>
 
       <div class="container hero__grid">
         <div class="hero__content">
@@ -190,8 +194,13 @@
 
         <!-- Visual concept: an illustrative terminal (kept LTR, since it is code) -->
         <div class="hero__visual" data-parallax="0.3">
+          <div class="hero__orb hero__orb--a" aria-hidden="true"></div>
+          <div class="hero__orb hero__orb--b" aria-hidden="true"></div>
           <div class="terminal" data-terminal aria-hidden="true">
-            <div class="terminal__bar"><span></span><span></span><span></span><em>backend ~ api</em></div>
+            <div class="terminal__bar">
+              <span></span><span></span><span></span>
+              <em>backend ~ api</em>
+            </div>
             <div class="terminal__body">
               <p class="terminal__line" data-line><span class="t-prompt">$</span> docker compose up -d</p>
               <p class="terminal__line" data-line><span class="t-ok">✔</span> postgres <span
@@ -239,7 +248,7 @@
           <div class="principles" data-stagger>
             <article class="principle">
               <span class="principle__num">i.</span>
-              <div>
+              <div class="principle__body">
                 <h3>ساختار مناسب</h3>
                 <p>مرزهای واضح بین اپ‌ها، ویوها و سریالایزرهای سبک، و منطق کسب‌وکار در لایه‌های سرویس که قابل تست باشند.
                 </p>
@@ -247,7 +256,7 @@
             </article>
             <article class="principle">
               <span class="principle__num">ii.</span>
-              <div>
+              <div class="principle__body">
                 <h3>طراحی داده‌محور</h3>
                 <p>اسکیمای طراحی‌شده بر اساس الگوهای واقعی کوئری، ایندکس‌های حساب‌شده، و کشینگ فقط جایی که اندازه‌گیری
                   نشان داده مفید است.</p>
@@ -255,7 +264,7 @@
             </article>
             <article class="principle">
               <span class="principle__num">iii.</span>
-              <div>
+              <div class="principle__body">
                 <h3>امنیت و سطح دسترسی</h3>
                 <p>احراز هویت JWT، کلاس‌های دسترسی صریح روی هر endpoint و نگهداری تنظیمات خارج از کد.</p>
               </div>
@@ -298,7 +307,7 @@
                   style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/django.svg);--brand:#44B78B"></span><span>Django
                   REST Framework</span></li>
               <li class="chip"><span class="chip__logo" aria-hidden="true"
-                  style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/celery.svg);--brand:#A8C75A;"></span><span>Celery</span>
+                  style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/celery.svg);--brand:#A8C75A"></span><span>Celery</span>
               </li>
             </ul>
           </div>
@@ -346,107 +355,110 @@
         <div class="projects__grid" data-stagger>
 
           <article class="project-card">
-            <span class="project-card__num">۰۱</span>
-
             <div class="project-card__media">
               <img src="assets/images/aria-ai.jpg" alt="پیش‌نمایش پروژه وب‌سایت هوش مصنوعی آریا"
                 class="project-card__image" loading="lazy" onclick="openImage(this.src)">
+              <span class="project-card__num">۰۱</span>
             </div>
 
-            <h3 class="project-card__name">Aria AI</h3>
+            <div class="project-card__body">
+              <h3 class="project-card__name">Aria AI</h3>
 
-            <p class="project-card__desc">
-              یک وب‌اپلیکیشن گفت‌وگو با هوش مصنوعی که با Django و OpenAI API توسعه داده شده است.
-              این پروژه شامل احراز هویت با حساب گوگل، ذخیره و مدیریت تاریخچه گفتگوها و داشبورد اختصاصی کاربران است.
-            </p>
+              <p class="project-card__desc">
+                یک وب‌اپلیکیشن گفت‌وگو با هوش مصنوعی که با Django و OpenAI API توسعه داده شده است.
+                این پروژه شامل احراز هویت با حساب گوگل، ذخیره و مدیریت تاریخچه گفتگوها و داشبورد اختصاصی کاربران است.
+              </p>
 
-            <ul class="chips chips--sm" aria-label="فناوری‌های استفاده‌شده">
-              <li>Django</li>
-              <li>PostgreSQL</li>
-              <li>OpenAI API</li>
-              <li>Google OAuth</li>
-              <li>Session Authentication</li>
-            </ul>
+              <ul class="chips chips--sm" aria-label="فناوری‌های استفاده‌شده">
+                <li>Django</li>
+                <li>PostgreSQL</li>
+                <li>OpenAI API</li>
+                <li>Google OAuth</li>
+                <li>Session Authentication</li>
+              </ul>
 
-            <a class="project-card__link" href="https://github.com/mhmdheydarii/Ai_Chat_Website" target="_blank"
-              rel="noopener noreferrer">
-              Github
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7" />
-                <path d="M8 7h9v9" />
-              </svg>
-            </a>
+              <a class="project-card__link" href="https://github.com/mhmdheydarii/Ai_Chat_Website" target="_blank"
+                rel="noopener noreferrer">
+                Github
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+            </div>
           </article>
 
           <article class="project-card">
-            <span class="project-card__num">۰۲</span>
-
             <div class="project-card__media">
               <img src="assets/images/api-shop.jpg" alt="پیش‌نمایش پروژه API فروشگاه اینترنتی"
                 class="project-card__image" loading="lazy" onclick="openImage(this.src)">
+              <span class="project-card__num">۰۲</span>
             </div>
 
-            <h3 class="project-card__name">API فروشگاه اینترنتی</h3>
+            <div class="project-card__body">
+              <h3 class="project-card__name">API فروشگاه اینترنتی</h3>
 
-            <p class="project-card__desc">
-              یک API فروشگاهی توسعه‌یافته با Django REST Framework که از احراز هویت JWT،
-              کش‌گذاری با Redis، محدودسازی نرخ درخواست‌ها، Docker و مستندات Swagger پشتیبانی می‌کند.
-            </p>
+              <p class="project-card__desc">
+                یک API فروشگاهی توسعه‌یافته با Django REST Framework که از احراز هویت JWT،
+                کش‌گذاری با Redis، محدودسازی نرخ درخواست‌ها، Docker و مستندات Swagger پشتیبانی می‌کند.
+              </p>
 
-            <ul class="chips chips--sm" aria-label="فناوری‌های استفاده‌شده">
-              <li>Django</li>
-              <li>DRF</li>
-              <li>PostgreSQL</li>
-              <li>Redis</li>
-              <li>Rate Limiting</li>
-              <li>JWT</li>
-              <li>Docker</li>
-              <li>Swagger</li>
-            </ul>
+              <ul class="chips chips--sm" aria-label="فناوری‌های استفاده‌شده">
+                <li>Django</li>
+                <li>DRF</li>
+                <li>PostgreSQL</li>
+                <li>Redis</li>
+                <li>Rate Limiting</li>
+                <li>JWT</li>
+                <li>Docker</li>
+                <li>Swagger</li>
+              </ul>
 
-            <a class="project-card__link" href="https://github.com/mhmdheydarii/API-Shop" target="_blank"
-              rel="noopener noreferrer">
-              Github
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7" />
-                <path d="M8 7h9v9" />
-              </svg>
-            </a>
+              <a class="project-card__link" href="https://github.com/mhmdheydarii/API-Shop" target="_blank"
+                rel="noopener noreferrer">
+                Github
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+            </div>
           </article>
 
           <article class="project-card">
-            <span class="project-card__num">۰۳</span>
-
             <div class="project-card__media">
               <img src="assets/images/clothing-store.jpg" alt="پیش‌نمایش پروژه فروشگاه اینترنتی پوشاک"
                 class="project-card__image" loading="lazy" onclick="openImage(this.src)">
+              <span class="project-card__num">۰۳</span>
             </div>
 
-            <h3 class="project-card__name">فروشگاه اینترنتی پوشاک</h3>
+            <div class="project-card__body">
+              <h3 class="project-card__name">فروشگاه اینترنتی پوشاک</h3>
 
-            <p class="project-card__desc">
-              یک پلتفرم فروشگاهی توسعه‌یافته با Django که امکاناتی مانند فیلتر محصولات،
-              اتصال به درگاه پرداخت، سیستم کد تخفیف و فرایند کامل مشاهده و خرید محصولات را فراهم می‌کند.
-            </p>
+              <p class="project-card__desc">
+               یک پلتفرم فروشگاهی توسعه‌یافته با Django، مجهز به دستیار هوشمند مبتنی بر هوش مصنوعی برای پیشنهاد محصولات متناسب با نیاز کاربران، فیلتر محصولات، درگاه پرداخت و سیستم کد تخفیف.
+              </p>
 
-            <ul class="chips chips--sm" aria-label="فناوری‌های استفاده‌شده">
-              <li>Django</li>
-              <li>PostgreSQL</li>
-              <li>Google OAuth</li>
-              <li>Session Authentication</li>
-            </ul>
+              <ul class="chips chips--sm" aria-label="فناوری‌های استفاده‌شده">
+                <li>Django</li>
+                <li>PostgreSQL</li>
+                <li>OpenAI API</li>
+                <li>Google OAuth</li>
+                <li>Session Authentication</li>
+              </ul>
 
-            <a class="project-card__link" href="https://github.com/mhmdheydarii/Clothing-Store-Website" target="_blank"
-              rel="noopener noreferrer">
-              Github
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7" />
-                <path d="M8 7h9v9" />
-              </svg>
-            </a>
+              <a class="project-card__link" href="https://github.com/mhmdheydarii/Clothing-Store-Website" target="_blank"
+                rel="noopener noreferrer">
+                Github
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+            </div>
           </article>
 
         </div>
@@ -468,35 +480,47 @@
           <span class="timeline__track" aria-hidden="true"><span class="timeline__progress"></span></span>
           <ol class="timeline__list">
             <li class="timeline__item" data-reveal>
-              <p class="timeline__tag">مبانی</p>
-              <h3>شروع یادگیری پایتون</h3>
-              <p>دستورات پایه، ساختارهای داده و برنامه نویسی شی گرایی.</p>
+              <div class="timeline__card">
+                <p class="timeline__tag">مبانی</p>
+                <h3>شروع یادگیری پایتون</h3>
+                <p>دستورات پایه، ساختارهای داده و برنامه نویسی شی گرایی.</p>
+              </div>
             </li>
             <li class="timeline__item" data-reveal>
-              <p class="timeline__tag">وب</p>
-              <h3>ساخت اپلیکیشن با Django</h3>
-              <p>مدل‌ها، ویوها، تمپلیت‌ها و احراز هویت، و سپس چرخه درخواست پشت آن‌ها.</p>
+              <div class="timeline__card">
+                <p class="timeline__tag">وب</p>
+                <h3>ساخت اپلیکیشن با Django</h3>
+                <p>مدل‌ها، ویوها، تمپلیت‌ها و احراز هویت، و سپس چرخه درخواست پشت آن‌ها.</p>
+              </div>
             </li>
             <li class="timeline__item" data-reveal>
-              <p class="timeline__tag">API</p>
-              <h3>توسعه REST API</h3>
-              <p>طراحی منابع با Django REST Framework، سریالایزرها، viewsetها و مسیرهای محافظت‌شده با JWT.</p>
+              <div class="timeline__card">
+                <p class="timeline__tag">API</p>
+                <h3>توسعه REST API</h3>
+                <p>طراحی منابع با Django REST Framework، سریالایزرها، viewsetها و مسیرهای محافظت‌شده با JWT.</p>
+              </div>
             </li>
             <li class="timeline__item" data-reveal>
-              <p class="timeline__tag">داده</p>
-              <h3>اتصال PostgreSQL و Redis</h3>
-              <p>مدل‌سازی رابطه‌ای، مهاجرت‌ها و کش کردن پاسخ‌های پرمراجعه.</p>
+              <div class="timeline__card">
+                <p class="timeline__tag">داده</p>
+                <h3>اتصال PostgreSQL و Redis</h3>
+                <p>مدل‌سازی رابطه‌ای، مهاجرت‌ها و کش کردن پاسخ‌های پرمراجعه.</p>
+              </div>
             </li>
             <li class="timeline__item" data-reveal>
-              <p class="timeline__tag">ناهمگام</p>
-              <h3>پیاده‌سازی تسک‌های ناهمگام با Celery</h3>
-              <p>انتقال کارهای پس‌زمینه و زمان‌بندی آن‌ها خارج از چرخه درخواست.</p>
+              <div class="timeline__card">
+                <p class="timeline__tag">ناهمگام</p>
+                <h3>پیاده‌سازی تسک‌های ناهمگام با Celery</h3>
+                <p>انتقال کارهای پس‌زمینه و زمان‌بندی آن‌ها خارج از چرخه درخواست.</p>
+              </div>
             </li>
             <li class="timeline__item" data-reveal>
-              <p class="timeline__tag">استقرار</p>
-              <h3>کانتینری‌سازی اپلیکیشن‌ها با Docker</h3>
-              <p>ایزوله‌سازی محیط پروژه، مدیریت وابستگی‌ها و اجرای یکپارچه سرویس‌ها با استفاده از Docker و Docker
-                Compose.</p>
+              <div class="timeline__card">
+                <p class="timeline__tag">استقرار</p>
+                <h3>کانتینر سازی اپلیکیشن‌ها با Docker</h3>
+                <p>ایزوله‌سازی محیط پروژه، مدیریت وابستگی‌ها و اجرای یکپارچه سرویس‌ها با استفاده از Docker و Docker
+                  Compose.</p>
+              </div>
             </li>
           </ol>
         </div>
@@ -506,27 +530,29 @@
     <!-- ============ CONTACT ============ -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <p class="section__label" data-reveal>۰۵ — تماس</p>
-        <h2 class="contact__title" id="contact-title" data-reveal>
-          ایده ای در سر دارید؟<span> جهت همکاری در ارتباط باشید </span>
-        </h2>
+        <div class="contact__panel">
+          <p class="section__label" data-reveal>۰۵ — تماس</p>
+          <h2 class="contact__title" id="contact-title" data-reveal>
+            ایده ای در سر دارید؟<span> جهت همکاری در ارتباط باشید </span>
+          </h2>
 
-        <a class="contact__email" href="mailto:mhmdhosinheidari@gmail.com" data-reveal>
-          <!-- Replace with your email address -->
-          mhmdhosinheidari@gmail.com
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17 17 7" />
-            <path d="M8 7h9v9" />
-          </svg>
-        </a>
+          <a class="contact__email" href="mailto:mhmdhosinheidari@gmail.com" data-reveal>
+            <!-- Replace with your email address -->
+            mhmdhosinheidari@gmail.com
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M8 7h9v9" />
+            </svg>
+          </a>
 
-        <div class="contact__actions" data-stagger>
-          <a class="btn btn--primary" href="mailto:mhmdhosinheidari@gmail.com" data-magnetic>ارسال ایمیل</a>
-          <a class="btn btn--ghost" href="https://github.com/mhmdheydarii" target="_blank" rel="noopener noreferrer"
-            data-magnetic>GitHub</a>
-          <a class="btn btn--ghost" href="https://www.linkedin.com/in/mhmdhosin-heydarii/" target="_blank"
-            rel="noopener noreferrer" data-magnetic>LinkedIn</a>
+          <div class="contact__actions" data-stagger>
+            <a class="btn btn--primary" href="mailto:mhmdhosinheidari@gmail.com" data-magnetic>ارسال ایمیل</a>
+            <a class="btn btn--ghost" href="https://github.com/mhmdheydarii" target="_blank" rel="noopener noreferrer"
+              data-magnetic>GitHub</a>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/mhmdhosin-heydarii/" target="_blank"
+              rel="noopener noreferrer" data-magnetic>LinkedIn</a>
+          </div>
         </div>
       </div>
     </section>
@@ -563,6 +589,11 @@
       </div>
     </div>
   </footer>
+
+  <div class="image-modal" id="imageModal" onclick="closeImage(event)">
+    <button class="close-image" type="button" aria-label="Close preview">&times;</button>
+    <img id="modalImage" src="" alt="Project preview">
+  </div>
 
   <!-- Third-party libraries (CDN). The site still works if these fail to load. -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>

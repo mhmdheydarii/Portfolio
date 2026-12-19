@@ -10,11 +10,11 @@
   <meta name="description"
     content="Python Backend Developer specializing in Django, Django REST Framework, PostgreSQL, Redis, Celery and Docker. Building reliable, scalable and secure backend systems.">
   <meta name="author" content="Mohammad Hosein Heydari">
-  <meta name="theme-color" content="#080A0D">
+  <meta name="theme-color" content="#07090C">
   <!-- Replace with your real domain -->
   <link rel="canonical" href="https://mhmdhosin.ir/">
   <link rel="alternate" hreflang="en" href="https://mhmdhosin.ir/">
-  <link rel="alternate" hreflang="fa" href="https://mhmdhosin.ir/index.fa.html">
+  <link rel="alternate" hreflang="fa" href="https://mhmdhosin.ir/index-fa.html">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -46,14 +46,11 @@
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 
-<div class="image-modal" id="imageModal" onclick="closeImage()">
-  <span class="close-image">&times;</span>
-  <img id="modalImage" src="" alt="Project preview">
-</div>
-
 <body id="top">
 
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page-progress" aria-hidden="true"><span data-progress></span></div>
 
   <div class="loader" aria-hidden="true">
     <div class="loader__inner">
@@ -66,7 +63,13 @@
   <header class="nav" data-nav>
     <div class="nav__inner">
       <div class="nav__brand">
-        <a href="#top" aria-label="Mohammad Hosein Heydari, back to top">
+        <a class="nav__mark" href="#top" aria-label="Mohammad Hosein Heydari, back to top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="m8 7-5 5 5 5" />
+            <path d="m16 7 5 5-5 5" />
+            <path d="M13.5 5 10.5 19" />
+          </svg>
         </a>
         <a href="index-fa.html" lang="fa" class="nav__lang" aria-label="Switch to Farsi">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
@@ -118,6 +121,7 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="hero__ambient" aria-hidden="true"></div>
+      <div class="hero__grid-bg" aria-hidden="true"></div>
 
       <div class="container hero__grid">
         <div class="hero__content">
@@ -187,8 +191,13 @@
         </div>
 
         <div class="hero__visual" data-parallax="0.3">
+          <div class="hero__orb hero__orb--a" aria-hidden="true"></div>
+          <div class="hero__orb hero__orb--b" aria-hidden="true"></div>
           <div class="terminal" data-terminal aria-hidden="true">
-            <div class="terminal__bar"><span></span><span></span><span></span><em>backend ~ api</em></div>
+            <div class="terminal__bar">
+              <span></span><span></span><span></span>
+              <em>backend ~ api</em>
+            </div>
             <div class="terminal__body">
               <p class="terminal__line" data-line><span class="t-prompt">$</span> docker compose up -d</p>
               <p class="terminal__line" data-line><span class="t-ok">✔</span> postgres <span
@@ -230,13 +239,13 @@
         <div class="about__body">
           <p class="about__statement" data-reveal>
             I build backend systems that stay <span>readable</span>, <span>secure</span>, and <span>fast</span> under
-            real use, from the first migration to the last production deploy.
+            real-world usage, from the first migration to the last production deploy.
           </p>
 
           <div class="principles" data-stagger>
             <article class="principle">
               <span class="principle__num">i.</span>
-              <div>
+              <div class="principle__body">
                 <h3>Structure first</h3>
                 <p>Clear app boundaries, thin views and serializers, and business logic kept in testable service layers.
                 </p>
@@ -244,7 +253,7 @@
             </article>
             <article class="principle">
               <span class="principle__num">ii.</span>
-              <div>
+              <div class="principle__body">
                 <h3>Data with intent</h3>
                 <p>Schemas designed around real query patterns, indexes chosen deliberately, and caching added where it
                   is measured to help.</p>
@@ -252,8 +261,8 @@
             </article>
             <article class="principle">
               <span class="principle__num">iii.</span>
-              <div>
-                <h3>Security & Permission</h3>
+              <div class="principle__body">
+                <h3>Security &amp; Permissions</h3>
                 <p>JWT authentication, explicit permission classes, and environment-based configuration.</p>
               </div>
             </article>
@@ -294,7 +303,7 @@
                   style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/django.svg);--brand:#44B78B"></span><span>Django
                   REST Framework</span></li>
               <li class="chip"><span class="chip__logo" aria-hidden="true"
-                  style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/celery.svg);--brand:#A8C75A;"></span><span>Celery</span>
+                  style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/celery.svg);--brand:#A8C75A"></span><span>Celery</span>
               </li>
             </ul>
           </div>
@@ -340,111 +349,114 @@
 
         <div class="projects__grid" data-stagger>
           <article class="project-card">
-            <span class="project-card__num">01</span>
-
             <div class="project-card__media">
-              <div class="project-card__media">
-                <img src="assets/images/aria-ai.jpg" alt="Aria Ai Website project preview" class="project-card__image"
-                  loading="lazy" onclick="openImage(this.src)">
-              </div>
+              <img src="assets/images/aria-ai.jpg" alt="Aria AI Website project preview" class="project-card__image"
+                loading="lazy" onclick="openImage(this.src)">
+              <span class="project-card__num">01</span>
             </div>
 
-            <h3 class="project-card__name">Aria AI</h3>
+            <div class="project-card__body">
+              <h3 class="project-card__name">Aria AI</h3>
 
-            <p class="project-card__desc">
-              AI Chat Website
+              <p class="project-card__desc">
+                AI Chat Website
 
-              An AI chat application built with Django and OpenAI API, featuring Google OAuth authentication, persistent
-              chat history, and a user dashboard for managing conversations.
-            </p>
+                An AI chat application built with Django and OpenAI API, featuring Google OAuth authentication,
+                persistent chat history, and a user dashboard for managing conversations.
+              </p>
 
-            <ul class="chips chips--sm" aria-label="Technologies">
-              <li>Django</li>
-              <li>PostgreSQL</li>
-              <li>OpenAI API</li>
-              <li>Google OAuth</li>
-              <li>Session Authentication</li>
-            </ul>
+              <ul class="chips chips--sm" aria-label="Technologies">
+                <li>Django</li>
+                <li>PostgreSQL</li>
+                <li>OpenAI API</li>
+                <li>Google OAuth</li>
+                <li>Session Authentication</li>
+              </ul>
 
-            <a class="project-card__link" href="https://github.com/mhmdheydarii/Ai_Chat_Website" target="_blank"
-              rel="noopener noreferrer">
-              GitHub
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7" />
-                <path d="M8 7h9v9" />
-              </svg>
-            </a>
+              <a class="project-card__link" href="https://github.com/mhmdheydarii/Ai_Chat_Website" target="_blank"
+                rel="noopener noreferrer">
+                GitHub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+            </div>
           </article>
-          <article class="project-card">
-            <span class="project-card__num">02</span>
 
+          <article class="project-card">
             <div class="project-card__media">
               <img src="assets/images/api-shop.jpg" alt="Online Store API project preview" class="project-card__image"
                 loading="lazy" onclick="openImage(this.src)">
+              <span class="project-card__num">02</span>
             </div>
 
-            <h3 class="project-card__name">Online Store API</h3>
+            <div class="project-card__body">
+              <h3 class="project-card__name">Online Store API</h3>
 
-            <p class="project-card__desc">
-              A Django REST Framework-based e-commerce API featuring JWT authentication, Redis caching, rate limiting,
-              Docker, and Swagger documentation.
-            </p>
+              <p class="project-card__desc">
+                A Django REST Framework-based e-commerce API featuring JWT authentication, Redis caching, rate limiting,
+                Docker, and Swagger documentation.
+              </p>
 
-            <ul class="chips chips--sm" aria-label="Technologies">
-              <li>Django</li>
-              <li>DRF</li>
-              <li>PostgreSQL</li>
-              <li>Redis</li>
-              <li>Rate limiting</li>
-              <li>JWT</li>
-              <li>Docker</li>
-              <li>Swagger</li>
-            </ul>
+              <ul class="chips chips--sm" aria-label="Technologies">
+                <li>Django</li>
+                <li>DRF</li>
+                <li>PostgreSQL</li>
+                <li>Redis</li>
+                <li>Rate limiting</li>
+                <li>JWT</li>
+                <li>Docker</li>
+                <li>Swagger</li>
+              </ul>
 
-            <a class="project-card__link" href="https://github.com/mhmdheydarii/API-Shop" target="_blank"
-              rel="noopener noreferrer">
-              GitHub
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7" />
-                <path d="M8 7h9v9" />
-              </svg>
-            </a>
+              <a class="project-card__link" href="https://github.com/mhmdheydarii/API-Shop" target="_blank"
+                rel="noopener noreferrer">
+                GitHub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+            </div>
           </article>
-          <article class="project-card">
-            <span class="project-card__num">03</span>
 
+          <article class="project-card">
             <div class="project-card__media">
               <img src="assets/images/clothing-store.jpg" alt="Clothing Store project preview"
                 class="project-card__image" loading="lazy" onclick="openImage(this.src)">
+              <span class="project-card__num">03</span>
             </div>
 
-            <h3 class="project-card__name">Clothing Store</h3>
+            <div class="project-card__body">
+              <h3 class="project-card__name">Clothing Store</h3>
 
-            <p class="project-card__desc">
-              Online Clothing Store
+              <p class="project-card__desc">
+                Online Clothing Store
 
-              A Django-based e-commerce platform with product filtering, payment integration, coupon functionality, and
-              a complete product browsing and purchasing workflow.
-            </p>
+                A Django-based e-commerce platform with product filtering, payment integration, coupon functionality,
+                and a complete product browsing and purchasing workflow.
+              </p>
 
-            <ul class="chips chips--sm" aria-label="Technologies">
-              <li>Django</li>
-              <li>PostgreSQL</li>
-              <li>Google OAuth</li>
-              <li>Session Authentication</li>
-            </ul>
+              <ul class="chips chips--sm" aria-label="Technologies">
+                <li>Django</li>
+                <li>PostgreSQL</li>
+                <li>Google OAuth</li>
+                <li>Session Authentication</li>
+              </ul>
 
-            <a class="project-card__link" href="https://github.com/mhmdheydarii/Clothing-Store-Website" target="_blank"
-              rel="noopener noreferrer">
-              GitHub
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7" />
-                <path d="M8 7h9v9" />
-              </svg>
-            </a>
+              <a class="project-card__link" href="https://github.com/mhmdheydarii/Clothing-Store-Website" target="_blank"
+                rel="noopener noreferrer">
+                GitHub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+            </div>
           </article>
         </div>
       </div>
@@ -463,39 +475,50 @@
         <div class="timeline">
           <span class="timeline__track" aria-hidden="true"><span class="timeline__progress"></span></span>
           <ol class="timeline__list">
-
             <li class="timeline__item" data-reveal>
-              <p class="timeline__tag">Foundations</p>
-              <h3>Started learning Python</h3>
-              <p>Learned Python fundamentals, data structures, and object-oriented programming.</p>
+              <div class="timeline__card">
+                <p class="timeline__tag">Foundations</p>
+                <h3>Started learning Python</h3>
+                <p>Learned Python fundamentals, data structures, and object-oriented programming.</p>
+              </div>
             </li>
             <li class="timeline__item" data-reveal>
-              <p class="timeline__tag">Web</p>
-              <h3>Built Django applications</h3>
-              <p>Learned to work with Django models, views, templates, and authentication, while understanding the
-                request lifecycle behind them.</p>
+              <div class="timeline__card">
+                <p class="timeline__tag">Web</p>
+                <h3>Built Django applications</h3>
+                <p>Learned to work with Django models, views, templates, and authentication, while understanding the
+                  request lifecycle behind them.</p>
+              </div>
             </li>
             <li class="timeline__item" data-reveal>
-              <p class="timeline__tag">APIs</p>
-              <h3>Developed REST APIs</h3>
-              <p>Worked with serializers, viewsets, API endpoints, and JWT authentication to build RESTful APIs.</p>
+              <div class="timeline__card">
+                <p class="timeline__tag">APIs</p>
+                <h3>Developed REST APIs</h3>
+                <p>Worked with serializers, viewsets, API endpoints, and JWT authentication to build RESTful APIs.</p>
+              </div>
             </li>
             <li class="timeline__item" data-reveal>
-              <p class="timeline__tag">Data</p>
-              <h3>Integrated PostgreSQL and Redis</h3>
-              <p>Designed relational database models, managed migrations, and used Redis for caching frequently accessed
-                data.</p>
+              <div class="timeline__card">
+                <p class="timeline__tag">Data</p>
+                <h3>Integrated PostgreSQL and Redis</h3>
+                <p>Designed relational database models, managed migrations, and used Redis for caching frequently
+                  accessed data.</p>
+              </div>
             </li>
             <li class="timeline__item" data-reveal>
-              <p class="timeline__tag">Async</p>
-              <h3>Implemented background tasks with Celery</h3>
-              <p>Used Celery and Redis to handle background tasks outside the main request-response cycle.</p>
+              <div class="timeline__card">
+                <p class="timeline__tag">Async</p>
+                <h3>Implemented background tasks with Celery</h3>
+                <p>Used Celery and Redis to handle background tasks outside the main request-response cycle.</p>
+              </div>
             </li>
             <li class="timeline__item" data-reveal>
-              <p class="timeline__tag">Delivery</p>
-              <h3>Worked with Docker</h3>
-              <p>Used Docker and Docker Compose to containerize applications and manage services in a consistent
-                environment.</p>
+              <div class="timeline__card">
+                <p class="timeline__tag">Delivery</p>
+                <h3>Worked with Docker</h3>
+                <p>Used Docker and Docker Compose to containerize applications and manage services in a consistent
+                  environment.</p>
+              </div>
             </li>
           </ol>
         </div>
@@ -505,26 +528,28 @@
     <!-- ============ CONTACT ============ -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <p class="section__label" data-reveal>05 — Contact</p>
-        <h2 class="contact__title" id="contact-title" data-reveal>
-          Have a project in mind? <span>Let's build something meaningful.</span>
-        </h2>
+        <div class="contact__panel">
+          <p class="section__label" data-reveal>05 — Contact</p>
+          <h2 class="contact__title" id="contact-title" data-reveal>
+            Have a project in mind? <span>Let's build something meaningful.</span>
+          </h2>
 
-        <a class="contact__email" href="mailto:mhmdhosinheidari@gmail.com" data-reveal>
-          mhmdhosinheidari@gmail.com
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17 17 7" />
-            <path d="M8 7h9v9" />
-          </svg>
-        </a>
+          <a class="contact__email" href="mailto:mhmdhosinheidari@gmail.com" data-reveal>
+            mhmdhosinheidari@gmail.com
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M8 7h9v9" />
+            </svg>
+          </a>
 
-        <div class="contact__actions" data-stagger>
-          <a class="btn btn--primary" href="mailto:mhmdhosinheidari@gmail.com" data-magnetic>Send an Email</a>
-          <a class="btn btn--ghost" href="https://github.com/mhmdheydarii" target="_blank" rel="noopener noreferrer"
-            data-magnetic>GitHub</a>
-          <a class="btn btn--ghost" href="https://www.linkedin.com/in/mhmdhosin-heydarii/" target="_blank"
-            rel="noopener noreferrer" data-magnetic>LinkedIn</a>
+          <div class="contact__actions" data-stagger>
+            <a class="btn btn--primary" href="mailto:mhmdhosinheidari@gmail.com" data-magnetic>Send an Email</a>
+            <a class="btn btn--ghost" href="https://github.com/mhmdheydarii" target="_blank" rel="noopener noreferrer"
+              data-magnetic>GitHub</a>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/mhmdhosin-heydarii/" target="_blank"
+              rel="noopener noreferrer" data-magnetic>LinkedIn</a>
+          </div>
         </div>
       </div>
     </section>
@@ -560,6 +585,11 @@
       </div>
     </div>
   </footer>
+
+  <div class="image-modal" id="imageModal" onclick="closeImage(event)">
+    <button class="close-image" type="button" aria-label="Close preview">&times;</button>
+    <img id="modalImage" src="" alt="Project preview">
+  </div>
 
   <!-- Third-party libraries (CDN). The site still works if these fail to load. -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>

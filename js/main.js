@@ -122,23 +122,47 @@
     if (e.matches) closeMenu();
   });
 
-  /* ---------- Nav background on scroll ---------- */
+  /* ---------- Nav background + scroll progress ---------- */
   const nav = document.querySelector('[data-nav]');
-  const updateNav = () => {
+  const progress = document.querySelector('[data-progress]');
+
+  const updateScrollState = () => {
     if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 24);
+
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      progress.style.transform = `scaleX(${ratio})`;
+    }
   };
-  window.addEventListener('scroll', updateNav, { passive: true });
-  updateNav();
+  window.addEventListener('scroll', updateScrollState, { passive: true });
+  window.addEventListener('resize', updateScrollState);
+  updateScrollState();
 })();
 
 function openImage(src) {
-    const modal = document.getElementById("imageModal");
-    const image = document.getElementById("modalImage");
+  const modal = document.getElementById('imageModal');
+  const image = document.getElementById('modalImage');
+  if (!modal || !image) return;
 
-    image.src = src;
-    modal.style.display = "flex";
+  image.src = src;
+  modal.classList.add('is-open');
+  document.body.classList.add('modal-open');
 }
 
-function closeImage() {
-    document.getElementById("imageModal").style.display = "none";
+function closeImage(event) {
+  const modal = document.getElementById('imageModal');
+  if (!modal) return;
+
+  // Close when clicking the backdrop or the close button, not the image itself
+  if (event && event.target && event.target.tagName === 'IMG') return;
+
+  modal.classList.remove('is-open');
+  document.body.classList.remove('modal-open');
 }
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  const modal = document.getElementById('imageModal');
+  if (modal && modal.classList.contains('is-open')) closeImage();
+});
