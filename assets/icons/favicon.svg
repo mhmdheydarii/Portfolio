@@ -1,5 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A3E635"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
   <rect width="64" height="64" rx="14" fill="#080A0D"/>
-  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
-  <text x="32" y="41" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="24" fill="#A3E635">MH</text>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="url(#g)" stroke-width="2" opacity="0.45"/>
+  <path d="M32 8 L50 18.5 V39.5 L32 50 L14 39.5 V18.5 Z" fill="url(#g)" opacity="0.12" stroke="url(#g)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M20 36 V23 L26 31 L32 23 V36" fill="none" stroke="url(#g)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38 23 V36 M46 23 V36 M38 29.5 H46" fill="none" stroke="#F5F7FA" stroke-width="3.4" stroke-linecap="round"/>
 </svg>
